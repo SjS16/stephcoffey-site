@@ -1,0 +1,484 @@
+/* Stephanie Coffey — personal site
+   Dark sidebar layout in her palette: deep royal navy + antique gold. */
+
+:root {
+  --bg: #0b1425;
+  --panel: #101f3a;
+  --card: #14264a;
+  --border: #24365c;
+  --navy-800: #1f3a63;
+  --gold-500: #bf8f2a;
+  --gold-400: #d9a83e;
+  --text: #ece9e0;
+  --muted: #9aa7bd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  color: #ffffff;
+}
+
+a {
+  color: var(--gold-400);
+  text-decoration-color: var(--gold-500);
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--gold-500); }
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  max-width: 62rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.75rem 2.5rem 1rem;
+}
+
+section { margin-bottom: 2.75rem; }
+
+h2 {
+  font-size: 1.45rem;
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--gold-500);
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+  color: var(--gold-400);
+}
+
+article { margin-bottom: 1.6rem; }
+
+article p { margin: 0; }
+
+p { margin: 0 0 1rem; }
+
+.status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+footer p { margin: 0; }
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  text-align: center;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold-500);
+}
+
+.sidebar-name {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.2rem;
+}
+
+.sidebar-tagline {
+  color: var(--gold-400);
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+}
+
+.sidebar-info {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  margin-bottom: 1.1rem;
+  text-align: left;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
+}
+
+.info-label { color: var(--muted); }
+
+.info-value { color: var(--text); }
+
+.info-row a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.info-row a:hover { color: var(--gold-400); }
+
+.languages { text-align: left; margin-bottom: 1.1rem; }
+
+.languages h3 {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.language { margin-bottom: 0.55rem; }
+
+.language-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.language-percent { color: var(--gold-400); }
+
+.bar {
+  height: 6px;
+  background: var(--navy-800);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--gold-500);
+  border-radius: 3px;
+}
+
+.languages-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+}
+
+.side-nav {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  text-align: left;
+}
+
+.side-nav a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.25rem;
+}
+
+.side-nav a:hover { color: var(--gold-400); }
+
+.side-nav a.active {
+  background: var(--navy-800);
+  color: var(--gold-400);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3rem 2.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-text { flex: 1; min-width: 0; }
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.hero-buttons .button { margin-top: 0; }
+
+.hero-photo {
+  width: 235px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-size: 2.7rem;
+  line-height: 1.15;
+  margin: 0 0 1.1rem;
+  max-width: 22ch;
+}
+
+.hero-code code {
+  color: var(--gold-400);
+  font-size: 1rem;
+}
+
+.hero-intro {
+  color: var(--muted);
+  max-width: 55ch;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold-500);
+  color: var(--panel);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.button:hover { background: var(--gold-400); color: var(--panel); }
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.stat { display: flex; flex-direction: column; }
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-value::after {
+  content: '';
+}
+
+.stat-label { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Skill cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.4rem 1.2rem;
+  margin-bottom: 0;
+}
+
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* Short windows: compact the sidebar further so it fits without scrolling */
+@media (max-height: 720px) {
+  .sidebar { padding: 1rem 1.5rem; }
+
+  .avatar { width: 72px; height: 72px; }
+
+  .sidebar-name { font-size: 1.3rem; margin-top: 0.6rem; }
+
+  .sidebar-tagline { margin-bottom: 0.8rem; }
+
+  .sidebar-info { margin-bottom: 0.8rem; }
+
+  .languages { margin-bottom: 0.8rem; }
+
+  .language { margin-bottom: 0.4rem; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  main { padding: 2rem 1.25rem 1rem; }
+
+  .hero { padding: 2.25rem 1.5rem; flex-direction: column; align-items: stretch; }
+
+  .hero-photo { width: 240px; max-width: 80%; height: auto; align-self: center; }
+
+  .hero h1 { font-size: 2.1rem; }
+}
+
+/* ---------- Experience timeline ---------- */
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:first-child { padding-top: 0; }
+
+.timeline-range {
+  flex: 0 0 6.5rem;
+  color: var(--gold-400);
+  font-weight: 700;
+  padding-top: 0.15rem;
+}
+
+.timeline-body p { color: var(--muted); margin: 0; }
+
+.also-line { color: var(--muted); margin-top: 1.25rem; }
+
+.about-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.about-layout > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-photo {
+  width: 300px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .about-layout {
+    flex-direction: column;
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+.also-label { color: var(--gold-400); font-weight: 700; }
+
+/* ---------- Tech stack ---------- */
+
+.stack-group { margin-bottom: 1.4rem; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.contact-buttons .button { margin-top: 0; }
+
+.button-secondary {
+  background: transparent;
+  border: 1px solid var(--gold-500);
+  color: var(--gold-400);
+}
+
+.button-secondary:hover {
+  background: var(--navy-800);
+  color: var(--gold-400);
+}
+
+/* ---------- Project screenshots ---------- */
+
+.project-image {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.project-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.project-layout .project-image {
+  width: 300px;
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .project-layout {
+    flex-direction: column;
+  }
+
+  .project-layout .project-image {
+    width: 100%;
+    max-width: 420px;
+  }
+}
