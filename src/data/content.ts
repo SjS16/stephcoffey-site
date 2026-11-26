@@ -224,7 +224,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     range: '2021–now',
-    title: 'Senior Software Engineer',
+    title: 'Senior Software Engineer, Unbounce',
     body:
       'Senior engineer on a large-scale web platform, and the lead engineer ' +
       'for its legacy page builder. The work: platform, integrations, and ' +
