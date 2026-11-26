@@ -3,7 +3,7 @@ import { languages } from '../data/content';
 export default function LanguageBars() {
   return (
     <div className="languages">
-      <h3>Languages</h3>
+      <h3>What my code is written in</h3>
       {languages.map((language) => (
         <div className="language" key={language.name}>
           <div className="language-row">
